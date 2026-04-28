@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>...</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: black;
+            color: white;
+            overflow: hidden;
+            transition: all 1s ease;
+        }
+        .gallery img {
+            width: 180px;
+            margin: 10px;
+            border-radius: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+            .gallery img.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        /* Center intro text */
+        #intro {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            font-size: 28px;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        /* Main website hidden initially */
+        #website {
+            display: none;
+            padding: 30px;
+            text-align: center;
+        }
+
+        img {
+            width: 200px;
+            border-radius: 15px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body onclick="nextStep()">
+
+    <!-- Intro -->
+    <div id="intro">
+        <h1 id="text"></h1>
+    </div>
+
+    <!-- Main Website -->
+    <div id="website">
+
+        <h1>For the prettiest, AND AMAZING ANGEL to exist</h1>
+        <p>I made this little thingy for you</p>
+        
+
+        <h2>Eiko Corner because why not~🐔</h2>
+        <div class="gallery">
+            <img src="eiko1.png">
+            <img src="eiko2.png">
+            <img src="eiko3.png">
+        </div>
+
+        <h2>I just wanted you to know that</h2>
+        <p>I Really like talking to you</p>
+        <p>I get Really REALLYYYYY happy everytime you dm me LIKE AAA</p>
+        <p>Youre JUST THE BESTT Im SOO happy i got to meet you this year</p>
+        <p>Screw you go to the rich older guy hmph</p>
+        <p>ANYWAYS YAEH THIS IS IT THANK YOU FOR EVERYTHINGNGSUBGISEH</p>
+        <p>I like you so MUCHHHHHH</p>
+        <p>this might be a bit too far but :333</p>
+
+    </div>
+
+    <script>
+        let step = 0;
+        setTimeout(() => {
+            document.querySelectorAll(".gallery img").forEach((img, index) => {
+                setTimeout(() => {
+                    img.classList.add("show");
+                }, index * 150);
+            });
+        }, 200);
+        function nextStep() {
+            step++;
+
+            if (step === 1) {
+                // Fade in intro + change color
+                document.body.style.backgroundColor = "#ffd6e0";
+                document.body.style.color = "black";
+
+                document.getElementById("text").innerHTML =
+                    "So.. I wanted to try something for youu :3";
+
+                document.getElementById("intro").style.opacity = "1";
+
+                document.title = "wait...";
+            }
+
+            else if (step === 2) {
+                // Fade out intro
+                document.getElementById("intro").style.opacity = "0";
+
+                setTimeout(() => {
+                    document.getElementById("intro").style.display = "none";
+                    document.getElementById("website").style.display = "block";
+
+                    document.title = "For Zamiya 💖";
+
+                    // Allow scrolling now
+                    document.body.style.overflow = "auto";
+                }, 1000);
+            }
+        }
+    </script>
+
+</body>
+</html>
